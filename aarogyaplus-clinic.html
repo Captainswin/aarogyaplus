@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AarogyaPlus Hospital — India's Trusted Healthcare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito:wght@300;400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron: #e8650a;
+  --saffron-light: #f7892b;
+  --saffron-pale: #fdf0e3;
+  --teal: #0a6b6b;
+  --teal-light: #0d8a8a;
+  --teal-pale: #e4f4f4;
+  --white: #ffffff;
+  --cream: #fffdf9;
+  --warm-grey: #f8f4ef;
+  --text-dark: #1a1a2e;
+  --text-body: #4a4a6a;
+  --text-muted: #8888aa;
+  --gold: #d4a017;
+  --green: #1a7a4a;
+  --green-pale: #e8f5ee;
+  --red-pale: #fde8e8;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--warm-grey); }
+::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 5px; }
+
+/* ─── ANNOUNCEMENT BAR ─── */
+.announce-bar {
+  background: linear-gradient(90deg, var(--teal), var(--teal-light), var(--teal));
+  color: white;
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  flex-wrap: wrap;
+}
+.announce-bar strong { color: #aff0c8; }
+.announce-bar a {
+  background: var(--saffron);
+  color: white; padding: 3px 14px; border-radius: 20px;
+  text-decoration: none; font-size: 0.75rem; font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--saffron), var(--teal), var(--saffron)) 1;
+  padding: 0 4%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  transition: all 0.3s;
+}
+
+.logo { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+.logo-mark {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  box-shadow: 0 4px 16px rgba(232,101,10,0.35);
+}
+.logo-mark::before {
+  content: '';
+  position: absolute; width: 60px; height: 60px;
+  border: 8px solid rgba(255,255,255,0.15);
+  border-radius: 50%; top: -10px; left: -10px;
+}
+.logo-cross {
+  color: white; font-size: 1.5rem; font-weight: 900;
+  position: relative; z-index: 1; line-height: 1;
+}
+.logo-words {}
+.logo-words .name {
+  display: block;
+  font-family: 'Yeseva One', serif;
+  font-size: 1.3rem; color: var(--teal);
+  line-height: 1;
+}
+.logo-words .name span { color: var(--saffron); }
+.logo-words .tagline {
+  font-size: 0.62rem; color: var(--text-muted);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+.nav-links { display: flex; gap: 4px; list-style: none; }
+.nav-links a {
+  padding: 8px 14px; border-radius: 8px;
+  color: var(--text-body); text-decoration: none;
+  font-size: 0.875rem; font-weight: 600;
+  transition: all 0.2s;
+}
+.nav-links a:hover { background: var(--saffron-pale); color: var(--saffron); }
+
+.nav-right { display: flex; gap: 10px; align-items: center; }
+
+.nav-phone {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.82rem; font-weight: 700;
+  color: var(--teal); text-decoration: none;
+}
+.nav-phone-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--teal-pale);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+}
+
+.nav-whatsapp {
+  background: #25D366; color: white;
+  padding: 9px 18px; border-radius: 25px;
+  font-size: 0.78rem; font-weight: 700;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 7px;
+  box-shadow: 0 4px 14px rgba(37,211,102,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+.nav-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,0.4); }
+
+.hamburger {
+  display: none; cursor: pointer; padding: 6px;
+  flex-direction: column; gap: 5px;
+}
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--text-dark); border-radius: 2px; transition: all 0.3s; }
+
+/* ─── MOBILE MENU ─── */
+.mobile-nav {
+  display: none; position: fixed;
+  top: 72px; left: 0; right: 0; bottom: 0;
+  background: white; z-index: 999;
+  flex-direction: column; padding: 24px 6%;
+  gap: 4px; overflow-y: auto;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  padding: 14px 16px; border-radius: 10px;
+  color: var(--text-dark); text-decoration: none;
+  font-size: 1rem; font-weight: 600;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  transition: background 0.2s;
+}
+.mobile-nav a:hover { background: var(--saffron-pale); color: var(--saffron); }
+.mobile-nav .m-whatsapp {
+  margin-top: 16px;
+  background: #25D366; color: white;
+  text-align: center; border-radius: 14px;
+  padding: 16px; font-size: 1rem; font-weight: 700;
+  border-bottom: none;
+}
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--cream);
+  min-height: calc(100vh - 108px);
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  position: relative; overflow: hidden;
+}
+
+.hero-mandala {
+  position: absolute; top: -100px; right: -100px;
+  width: 600px; height: 600px; opacity: 0.045;
+  pointer-events: none;
+}
+
+.hero-left {
+  padding: 70px 5% 60px 6%;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; z-index: 2;
+}
+
+.hero-trust-pills {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 28px;
+  animation: fadeUp 0.7s ease both;
+}
+.trust-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--white);
+  border: 1.5px solid rgba(10,107,107,0.15);
+  border-radius: 100px; padding: 5px 14px;
+  font-size: 0.7rem; font-weight: 700;
+  color: var(--teal); letter-spacing: 0.05em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.trust-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+.trust-pill.saffron-pill { color: var(--saffron); border-color: rgba(232,101,10,0.2); }
+.trust-pill.saffron-pill .dot { background: var(--saffron); }
+.trust-pill.green-pill { color: var(--green); border-color: rgba(26,122,74,0.2); }
+.trust-pill.green-pill .dot { background: var(--green); animation: pulse 2s infinite; }
+
+.hero-hindi {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 0.9rem; color: var(--text-muted);
+  margin-bottom: 10px; font-style: italic;
+  animation: fadeUp 0.7s ease 0.05s both;
+}
+
+.hero-title {
+  font-family: 'Yeseva One', serif;
+  font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+  line-height: 1.1;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+.hero-title .accent { color: var(--saffron); }
+.hero-title .teal { color: var(--teal); }
+
+.hero-desc {
+  font-size: 1.05rem; color: var(--text-body);
+  line-height: 1.8; font-weight: 400;
+  max-width: 480px; margin-bottom: 36px;
+  animation: fadeUp 0.7s ease 0.15s both;
+}
+
+.hero-actions {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 48px;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+
+.btn-saffron {
+  background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+  color: white; padding: 15px 32px; border-radius: 10px;
+  font-size: 0.9rem; font-weight: 700;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 9px;
+  box-shadow: 0 6px 20px rgba(232,101,10,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+.btn-saffron:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(232,101,10,0.4); }
+
+.btn-whatsapp {
+  background: #25D366; color: white;
+  padding: 15px 28px; border-radius: 10px;
+  font-size: 0.9rem; font-weight: 700;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 9px;
+  box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+  transition: transform 0.2s;
+  white-space: nowrap;
+}
+.btn-whatsapp:hover { transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent; color: var(--teal);
+  padding: 15px 28px; border-radius: 10px;
+  font-size: 0.9rem; font-weight: 700;
+  text-decoration: none; border: 2px solid var(--teal);
+  display: inline-flex; align-items: center; gap: 9px;
+  transition: all 0.2s; white-space: nowrap;
+}
+.btn-outline:hover { background: var(--teal); color: white; }
+
+.hero-stats-row {
+  display: flex; gap: 0;
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.06);
+  animation: fadeUp 0.7s ease 0.25s both;
+}
+.hstat {
+  flex: 1; padding: 18px 16px; text-align: center;
+  border-right: 1px solid rgba(0,0,0,0.07);
+  transition: background 0.2s;
+}
+.hstat:last-child { border-right: none; }
+.hstat:hover { background: var(--saffron-pale); }
+.hstat-num {
+  font-family: 'Yeseva One', serif;
+  font-size: 1.8rem; color: var(--teal);
+  line-height: 1;
+}
+.hstat-num span { font-size: 1rem; color: var(--saffron); }
+.hstat-label { font-size: 0.68rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.06em; margin-top: 4px; }
+
+/* hero right */
+.hero-right {
+  background: linear-gradient(160deg, #e8f8f5 0%, #fdf0e3 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 60px 5% 60px 3%;
+  position: relative;
+}
+
+.hero-right::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='%230a6b6b' opacity='0.12'/%3E%3C/svg%3E");
+}
+
+.hero-cards-wrap {
+  position: relative; width: 100%; max-width: 360px;
+}
+
+.main-hero-card {
+  background: white; border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(10,107,107,0.15);
+  border: 1px solid rgba(10,107,107,0.1);
+  position: relative; z-index: 2;
+}
+
+.doctor-scene {
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #e8f8f5, #d4f0e8);
+  display: flex; align-items: flex-end; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 0;
+}
+
+.doctor-scene::before {
+  content: '';
+  position: absolute;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(10,107,107,0.12) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.doc-scene-svg {
+  width: 88%; position: relative; z-index: 1;
+}
+
+.main-hero-card-footer {
+  padding: 18px 22px;
+  background: var(--teal);
+}
+.mhcf-name {
+  font-family: 'Yeseva One', serif;
+  font-size: 1.05rem; color: white;
+}
+.mhcf-spec { font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 2px; }
+.mhcf-avail {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 10px;
+}
+.avail-dot { width: 8px; height: 8px; border-radius: 50%; background: #7fffa0; animation: pulse 2s infinite; }
+.avail-text { font-size: 0.75rem; color: #afffca; font-weight: 600; }
+
+.float-badge {
+  position: absolute; background: white;
+  border-radius: 14px; padding: 12px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  z-index: 3;
+}
+.fb1 { top: 10%; left: -18%; animation: floatY 3.5s ease-in-out infinite; }
+.fb2 { bottom: 22%; right: -16%; animation: floatY 3.5s ease-in-out infinite 1.7s; }
+.fb3 { top: 60%; left: -20%; animation: floatY 3.5s ease-in-out infinite 0.9s; }
+
+.fb-label { font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.fb-val { font-family: 'Yeseva One', serif; font-size: 1.2rem; color: var(--text-dark); line-height: 1.2; margin: 2px 0; }
+.fb-sub { font-size: 0.68rem; font-weight: 700; }
+.fb-sub.green { color: var(--green); }
+.fb-sub.saffron { color: var(--saffron); }
+.fb-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.fb-icon { font-size: 0.85rem; }
+
+/* ─── MARQUEE ─── */
+.marquee-strip {
+  background: var(--teal);
+  padding: 14px 0; overflow: hidden; white-space: nowrap;
+}
+.marquee-track { display: inline-flex; animation: marquee 30s linear infinite; }
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 0 28px;
+  font-size: 0.78rem; font-weight: 700;
+  color: rgba(255,255,255,0.85); letter-spacing: 0.1em; text-transform: uppercase;
+}
+.marquee-item::after { content: '◆'; font-size: 0.5rem; color: var(--saffron-light); opacity: 0.8; }
+
+/* ─── TRUST LOGOS ─── */
+.trust-logos {
+  background: var(--white);
+  padding: 28px 5%;
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; flex-wrap: wrap;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.tl-divider { width: 1px; height: 40px; background: rgba(0,0,0,0.08); margin: 0 24px; }
+.trust-logo-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 16px;
+}
+.tli-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.tli-icon.nabh { background: #fff3e0; }
+.tli-icon.jci { background: #e3f2fd; }
+.tli-icon.ayushman { background: #e8f5e9; }
+.tli-icon.cashless { background: #fce4ec; }
+.tli-icon.iso { background: #f3e5f5; }
+.tli-text strong { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-dark); }
+.tli-text span { font-size: 0.67rem; color: var(--text-muted); }
+
+/* ─── SECTION COMMON ─── */
+.sec-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--saffron);
+  margin-bottom: 14px;
+}
+.sec-eyebrow::before {
+  content: '';
+  display: block; width: 30px; height: 2.5px;
+  background: var(--saffron); border-radius: 2px;
+}
+.sec-title {
+  font-family: 'Yeseva One', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  line-height: 1.2; color: var(--text-dark);
+}
+.sec-title.light { color: white; }
+.sec-title .saffron { color: var(--saffron); }
+.sec-title .teal { color: var(--teal); }
+.sec-sub {
+  font-size: 1rem; color: var(--text-body);
+  line-height: 1.8; font-weight: 400;
+  max-width: 500px; margin-top: 12px;
+}
+.sec-sub.light { color: rgba(255,255,255,0.7); }
+
+/* ─── SERVICES ─── */
+.services-section {
+  padding: 90px 5%;
+  background: var(--warm-grey);
+}
+.services-header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 40px; align-items: end; margin-bottom: 56px;
+}
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.svc-card {
+  background: white; border-radius: 16px;
+  padding: 32px 28px 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  border: 1.5px solid transparent;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+.svc-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--saffron), var(--saffron-light));
+  transform: scaleX(0); transition: transform 0.3s;
+}
+.svc-card:hover {
+  border-color: rgba(232,101,10,0.2);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(232,101,10,0.12);
+}
+.svc-card:hover::after { transform: scaleX(1); }
+.svc-card:hover .svc-icon-wrap { background: var(--saffron); }
+.svc-card:hover .svc-icon-wrap span { filter: brightness(10); }
+
+.svc-num {
+  position: absolute; top: 16px; right: 20px;
+  font-family: 'Yeseva One', serif; font-size: 2.8rem;
+  color: rgba(10,107,107,0.05); line-height: 1;
+  transition: color 0.3s;
+}
+.svc-card:hover .svc-num { color: rgba(232,101,10,0.08); }
+
+.svc-icon-wrap {
+  width: 54px; height: 54px; border-radius: 14px;
+  background: var(--teal-pale);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; margin-bottom: 18px;
+  transition: background 0.3s;
+}
+.svc-title {
+  font-family: 'Yeseva One', serif;
+  font-size: 1.1rem; color: var(--text-dark);
+  margin-bottom: 8px;
+}
+.svc-hindi { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 10px; font-family: 'Tiro Devanagari Hindi', serif; }
+.svc-desc { font-size: 0.85rem; color: var(--text-body); line-height: 1.7; margin-bottom: 18px; }
+.svc-link {
+  font-size: 0.77rem; font-weight: 700; color: var(--teal);
+  text-decoration: none; letter-spacing: 0.05em;
+  display: flex; align-items: center; gap: 5px;
+  transition: gap 0.2s, color 0.2s;
+}
+.svc-card:hover .svc-link { color: var(--saffron); gap: 8px; }
+
+/* ─── WHY US ─── */
+.why-section {
+  padding: 90px 5%;
+  background: var(--teal);
+  position: relative; overflow: hidden;
+}
+.why-section::before {
+  content: '';
+  position: absolute; right: -120px; top: -120px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+.why-section::after {
+  content: '';
+  position: absolute; left: 10%; bottom: -80px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+
+.why-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 70px; align-items: center; position: relative; z-index: 1;
+}
+
+.why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.why-feat {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 22px 20px;
+  transition: background 0.3s, border-color 0.3s;
+  cursor: default;
+}
+.why-feat:hover { background: rgba(255,255,255,0.12); border-color: rgba(247,137,43,0.4); }
+.why-feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+.why-feat-title { font-size: 0.9rem; font-weight: 700; color: white; margin-bottom: 4px; }
+.why-feat-desc { font-size: 0.78rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+.why-visual-col { position: relative; }
+.why-big-stat {
+  background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+  border-radius: 20px; padding: 40px 36px;
+  margin-bottom: 16px;
+  box-shadow: 0 20px 50px rgba(232,101,10,0.3);
+}
+.wbs-num {
+  font-family: 'Yeseva One', serif;
+  font-size: 4.5rem; color: white; line-height: 1;
+}
+.wbs-label { font-size: 0.85rem; color: rgba(255,255,255,0.8); font-weight: 600; margin-top: 6px; }
+.wbs-sub { font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 3px; }
+
+.why-mini-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.wmc {
+  background: rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 20px;
+  text-align: center; border: 1px solid rgba(255,255,255,0.08);
+}
+.wmc-num {
+  font-family: 'Yeseva One', serif;
+  font-size: 1.8rem; color: white; line-height: 1;
+}
+.wmc-num span { font-size: 1.1rem; color: var(--saffron-light); }
+.wmc-label { font-size: 0.7rem; color: rgba(255,255,255,0.55); margin-top: 4px; letter-spacing: 0.05em; }
+
+/* ─── DOCTORS ─── */
+.doctors-section { padding: 90px 5%; background: var(--cream); }
+.doctors-header { text-align: center; margin-bottom: 56px; }
+.doctors-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.doc-card {
+  background: white; border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+.doc-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(10,107,107,0.14); }
+
+.doc-photo {
+  aspect-ratio: 3/4; position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.doc-bg-teal { background: linear-gradient(160deg, #d4f0ec, #a8dcd4); }
+.doc-bg-saffron { background: linear-gradient(160deg, #fde8c8, #f9c48a); }
+.doc-bg-pink { background: linear-gradient(160deg, #f8d4e4, #f0a8c0); }
+.doc-bg-indigo { background: linear-gradient(160deg, #d8d4f4, #b8a8e8); }
+
+.doc-avatar-svg { width: 80%; position: relative; z-index: 1; }
+
+.doc-specialty-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--teal); color: white;
+  font-size: 0.62rem; font-weight: 700;
+  padding: 4px 12px; border-radius: 20px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+.doc-body { padding: 18px 18px 20px; }
+.doc-name { font-family: 'Yeseva One', serif; font-size: 1rem; color: var(--text-dark); }
+.doc-spec-text { font-size: 0.73rem; color: var(--saffron); font-weight: 700; margin: 3px 0 10px; }
+.doc-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.doc-rating { display: flex; align-items: center; gap: 4px; font-size: 0.78rem; }
+.doc-stars { color: #f7b731; }
+.doc-rating-num { color: var(--text-body); font-weight: 600; }
+.doc-exp { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+.doc-btn {
+  display: block; width: 100%; text-align: center;
+  padding: 10px; border-radius: 8px;
+  background: var(--teal-pale); color: var(--teal);
+  font-size: 0.78rem; font-weight: 700;
+  text-decoration: none; letter-spacing: 0.04em;
+  transition: all 0.2s; border: 1.5px solid transparent;
+}
+.doc-btn:hover { background: var(--teal); color: white; }
+
+/* ─── PACKAGES ─── */
+.packages-section {
+  padding: 90px 5%;
+  background: linear-gradient(160deg, #0a1a2e, #0a6b6b);
+  position: relative; overflow: hidden;
+}
+.packages-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='1' fill='white' opacity='0.05'/%3E%3C/svg%3E");
+}
+.pkg-header { text-align: center; margin-bottom: 56px; position: relative; z-index: 1; }
+.pkg-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 18px; position: relative; z-index: 1;
+}
+.pkg-card {
+  background: rgba(255,255,255,0.07);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 18px; padding: 30px 24px;
+  transition: all 0.3s; cursor: pointer;
+  position: relative;
+}
+.pkg-card:hover, .pkg-card.popular {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(247,137,43,0.5);
+  transform: translateY(-4px);
+}
+.popular-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--saffron), var(--saffron-light));
+  color: white; font-size: 0.65rem; font-weight: 700;
+  padding: 4px 16px; border-radius: 20px; letter-spacing: 0.1em;
+  text-transform: uppercase; white-space: nowrap;
+}
+.pkg-icon { font-size: 2rem; margin-bottom: 12px; }
+.pkg-name { font-family: 'Yeseva One', serif; font-size: 1.1rem; color: white; margin-bottom: 6px; }
+.pkg-price {
+  margin: 14px 0;
+}
+.pkg-price-main {
+  font-family: 'Yeseva One', serif; font-size: 1.8rem; color: var(--saffron-light);
+}
+.pkg-price-orig { font-size: 0.8rem; color: rgba(255,255,255,0.35); text-decoration: line-through; margin-left: 6px; }
+.pkg-price-label { font-size: 0.68rem; color: rgba(255,255,255,0.5); display: block; }
+.pkg-items { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.pkg-items li { font-size: 0.8rem; color: rgba(255,255,255,0.7); display: flex; gap: 8px; align-items: flex-start; }
+.pkg-items li::before { content: '✓'; color: #7fffa0; font-weight: 700; flex-shrink: 0; }
+.pkg-btn {
+  display: block; width: 100%; text-align: center;
+  padding: 11px; border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  color: white; font-size: 0.8rem; font-weight: 700;
+  text-decoration: none; border: 1px solid rgba(255,255,255,0.2);
+  transition: all 0.2s;
+}
+.pkg-btn:hover, .pkg-card.popular .pkg-btn {
+  background: var(--saffron); border-color: var(--saffron);
+}
+
+/* ─── TESTIMONIALS ─── */
+.testi-section { padding: 90px 5%; background: var(--warm-grey); }
+.testi-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 50px; flex-wrap: wrap; gap: 20px;
+}
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.testi-card {
+  background: white; border-radius: 16px; padding: 30px 28px;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.05);
+  border: 1.5px solid rgba(0,0,0,0.05);
+  position: relative; overflow: hidden;
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+.testi-card:hover {
+  box-shadow: 0 10px 30px rgba(10,107,107,0.1);
+  border-color: rgba(10,107,107,0.15);
+}
+.testi-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.testi-stars { color: #f7b731; font-size: 0.85rem; }
+.testi-quote { font-size: 3rem; color: var(--teal); opacity: 0.1; line-height: 0.8; font-family: Georgia, serif; }
+.testi-text {
+  font-size: 0.92rem; color: var(--text-body);
+  line-height: 1.75; margin-bottom: 22px;
+  font-style: italic;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-av {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Yeseva One', serif; font-size: 1rem;
+  color: white;
+}
+.av-teal { background: linear-gradient(135deg, var(--teal), var(--teal-light)); }
+.av-saffron { background: linear-gradient(135deg, var(--saffron), var(--saffron-light)); }
+.av-indigo { background: linear-gradient(135deg, #6a4fc4, #8a70d4); }
+.testi-av-name { font-size: 0.9rem; font-weight: 700; color: var(--text-dark); }
+.testi-av-city { font-size: 0.72rem; color: var(--text-muted); margin-top: 1px; }
+.testi-verified {
+  position: absolute; top: 14px; right: 14px;
+  background: var(--green-pale); color: var(--green);
+  font-size: 0.6rem; font-weight: 700; padding: 3px 9px;
+  border-radius: 20px; letter-spacing: 0.08em;
+}
+
+/* ─── APPOINTMENT ─── */
+.appt-section {
+  padding: 90px 5%;
+  background: var(--cream);
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  gap: 70px; align-items: start;
+}
+
+.appt-left {}
+.appt-left .sec-title { margin-bottom: 12px; }
+.appt-left .sec-sub { margin-bottom: 36px; }
+
+.contact-cards { display: flex; flex-direction: column; gap: 14px; }
+.contact-card {
+  display: flex; gap: 14px; align-items: center;
+  background: white; border-radius: 12px; padding: 16px 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  border: 1px solid rgba(0,0,0,0.05);
+  text-decoration: none; color: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.contact-card:hover { border-color: rgba(232,101,10,0.3); box-shadow: 0 4px 16px rgba(232,101,10,0.1); }
+.cc-icon {
+  width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem;
+}
+.cc-icon.teal { background: var(--teal-pale); }
+.cc-icon.saffron { background: var(--saffron-pale); }
+.cc-icon.green { background: var(--green-pale); }
+.cc-icon.red { background: #fde8e8; }
+.cc-label { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+.cc-val { font-size: 0.92rem; font-weight: 700; color: var(--text-dark); margin-top: 1px; }
+
+.appt-form-wrap {
+  background: white; border-radius: 22px; padding: 44px;
+  box-shadow: 0 12px 50px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.06);
+  position: relative; overflow: hidden;
+}
+.appt-form-wrap::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--teal), var(--saffron), var(--teal));
+}
+.form-head { margin-bottom: 28px; }
+.form-head h3 { font-family: 'Yeseva One', serif; font-size: 1.5rem; color: var(--text-dark); }
+.form-head p { font-size: 0.83rem; color: var(--text-muted); margin-top: 4px; }
+
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fg-full { grid-column: 1 / -1; }
+
+.fgroup { display: flex; flex-direction: column; gap: 5px; }
+.fgroup label { font-size: 0.72rem; font-weight: 700; color: var(--text-body); letter-spacing: 0.06em; text-transform: uppercase; }
+.fgroup input,
+.fgroup select,
+.fgroup textarea {
+  padding: 12px 14px;
+  border: 1.5px solid rgba(0,0,0,0.1);
+  border-radius: 9px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem; color: var(--text-dark);
+  background: var(--warm-grey); outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  appearance: none;
+}
+.fgroup input:focus,
+.fgroup select:focus,
+.fgroup textarea:focus {
+  border-color: var(--teal); background: white;
+}
+.fgroup textarea { resize: vertical; min-height: 80px; }
+
+.form-footer { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+.form-submit-btn {
+  width: 100%; padding: 15px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-light));
+  color: white; border: none; border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.92rem; font-weight: 700;
+  cursor: pointer; letter-spacing: 0.05em;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 18px rgba(10,107,107,0.3);
+}
+.form-submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(10,107,107,0.35); }
+.form-whatsapp-btn {
+  width: 100%; padding: 14px;
+  background: #25D366; color: white; border: none; border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center;
+  justify-content: center; gap: 9px;
+  box-shadow: 0 4px 14px rgba(37,211,102,0.3);
+  transition: transform 0.2s;
+}
+.form-whatsapp-btn:hover { transform: translateY(-2px); }
+.form-note { font-size: 0.72rem; color: var(--text-muted); text-align: center; }
+
+/* ─── LOCATIONS ─── */
+.locations-section { padding: 80px 5%; background: var(--warm-grey); }
+.loc-header { text-align: center; margin-bottom: 44px; }
+.loc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.loc-card {
+  background: white; border-radius: 14px; padding: 22px 18px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  border: 1.5px solid rgba(0,0,0,0.05);
+  cursor: pointer; transition: all 0.25s;
+}
+.loc-card:hover {
+  border-color: var(--teal); transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(10,107,107,0.12);
+}
+.loc-icon { font-size: 1.8rem; margin-bottom: 10px; }
+.loc-name { font-family: 'Yeseva One', serif; font-size: 0.95rem; color: var(--text-dark); margin-bottom: 4px; }
+.loc-detail { font-size: 0.72rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #0a1a2e;
+  padding: 72px 5% 28px;
+  border-top: 3px solid var(--teal);
+}
+.footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 56px; }
+.footer-brand {}
+.footer-brand p { font-size: 0.875rem; color: rgba(255,255,255,0.4); line-height: 1.8; max-width: 280px; margin: 18px 0 24px; font-weight: 300; }
+.social-row { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: rgba(255,255,255,0.07);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; color: rgba(255,255,255,0.5);
+  text-decoration: none; transition: all 0.2s;
+}
+.social-btn:hover { background: var(--saffron); color: white; }
+
+.footer-col h4 { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--saffron); font-weight: 700; margin-bottom: 18px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a { font-size: 0.875rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; font-weight: 300; }
+.footer-col ul a:hover { color: white; }
+
+.footer-hours-list { display: flex; flex-direction: column; gap: 9px; }
+.fhr { display: flex; justify-content: space-between; gap: 10px; font-size: 0.82rem; }
+.fhr-day { color: rgba(255,255,255,0.4); }
+.fhr-time { color: rgba(255,255,255,0.7); font-weight: 600; }
+.fhr.emergency .fhr-day, .fhr.emergency .fhr-time { color: #7fffa0; }
+
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); }
+.footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+.footer-copy span { color: var(--saffron-light); }
+.footer-legal { display: flex; gap: 20px; }
+.footer-legal a { font-size: 0.75rem; color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.2s; }
+.footer-legal a:hover { color: rgba(255,255,255,0.6); }
+
+/* ─── WHATSAPP FLOAT ─── */
+.wa-float {
+  position: fixed; bottom: 28px; right: 28px; z-index: 900;
+  background: #25D366; color: white;
+  width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; text-decoration: none;
+  box-shadow: 0 6px 20px rgba(37,211,102,0.5);
+  animation: waPulse 2.5s infinite;
+  transition: transform 0.2s;
+}
+.wa-float:hover { transform: scale(1.1); }
+.wa-tooltip {
+  position: absolute; right: 70px; top: 50%; transform: translateY(-50%);
+  background: var(--text-dark); color: white; border-radius: 8px;
+  padding: 7px 14px; font-size: 0.78rem; font-weight: 600;
+  white-space: nowrap; pointer-events: none; opacity: 0;
+  transition: opacity 0.2s;
+}
+.wa-float:hover .wa-tooltip { opacity: 1; }
+.wa-tooltip::after {
+  content: '';
+  position: absolute; left: 100%; top: 50%; transform: translateY(-50%);
+  border: 5px solid transparent; border-left-color: var(--text-dark);
+}
+
+/* ─── REVEAL ─── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── KEYFRAMES ─── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+@keyframes waPulse { 0%, 100% { box-shadow: 0 6px 20px rgba(37,211,102,0.5); } 50% { box-shadow: 0 6px 30px rgba(37,211,102,0.75), 0 0 0 12px rgba(37,211,102,0.1); } }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1100px) {
+  .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+  .pkg-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .loc-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .nav-links, .nav-phone { display: none; }
+  .hamburger { display: flex; }
+
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 60px 5% 50px; }
+  .hero-stats-row { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .hstat { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.07); }
+  .hstat:nth-child(odd) { border-right: 1px solid rgba(0,0,0,0.07); }
+  .hstat:nth-last-child(-n+2) { border-bottom: none; }
+
+  .services-header { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .why-inner { grid-template-columns: 1fr; gap: 40px; }
+  .why-visual-col { order: -1; }
+  .why-big-stat { text-align: center; }
+  .why-features { grid-template-columns: 1fr 1fr; }
+
+  .testi-grid { grid-template-columns: 1fr; }
+
+  .appt-section { grid-template-columns: 1fr; gap: 40px; }
+
+  .trust-logos { gap: 8px; }
+  .tl-divider { display: none; }
+}
+@media (max-width: 600px) {
+  .announce-bar { font-size: 0.72rem; gap: 8px; }
+  .hero-title { font-size: 2.2rem; }
+  .hero-actions { flex-direction: column; }
+  .btn-saffron, .btn-whatsapp, .btn-outline { justify-content: center; }
+  .hero-trust-pills { gap: 6px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .doctors-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+  .pkg-grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+  .why-features { grid-template-columns: 1fr; }
+  .why-mini-cards { grid-template-columns: 1fr 1fr; }
+  .loc-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .appt-form-wrap { padding: 28px 20px; }
+  .form-grid-2 { grid-template-columns: 1fr; }
+  .trust-logos { flex-direction: column; align-items: flex-start; padding: 20px 5%; }
+  .wa-float { bottom: 20px; right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCE -->
+<div class="announce-bar">
+  <span>🎉 <strong>Ayushman Bharat</strong> & all major insurance accepted &nbsp;|&nbsp; 📞 24/7 Emergency: <strong>1800-XXX-XXXX</strong> (Toll Free)</span>
+  <a href="#appointment">Book Now →</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="logo">
+    <div class="logo-mark"><span class="logo-cross">✚</span></div>
+    <div class="logo-words">
+      <span class="name">Aarogya<span>Plus</span></span>
+      <span class="tagline">आपका स्वास्थ्य, हमारी प्राथमिकता</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#packages">Health Packages</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#locations">Locations</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:18001234567" class="nav-phone">
+      <div class="nav-phone-icon">📞</div>
+      1800-123-4567
+    </a>
+    <a href="https://wa.me/919999999999" class="nav-whatsapp">
+      💬 WhatsApp
+    </a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#services" onclick="toggleMobileNav()">🩺 Our Services</a>
+  <a href="#doctors" onclick="toggleMobileNav()">👨‍⚕️ Our Doctors</a>
+  <a href="#packages" onclick="toggleMobileNav()">📋 Health Packages</a>
+  <a href="#testimonials" onclick="toggleMobileNav()">⭐ Patient Reviews</a>
+  <a href="#locations" onclick="toggleMobileNav()">📍 Our Locations</a>
+  <a href="#appointment" onclick="toggleMobileNav()">📅 Book Appointment</a>
+  <a href="https://wa.me/919999999999" class="m-whatsapp">💬 Chat on WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Mandala SVG background -->
+  <svg class="hero-mandala" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="180" stroke="#0a6b6b" stroke-width="1"/>
+    <circle cx="200" cy="200" r="140" stroke="#0a6b6b" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="100" stroke="#e8650a" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="60" stroke="#0a6b6b" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="20" stroke="#e8650a" stroke-width="1"/>
+    <g stroke="#0a6b6b" stroke-width="0.5">
+      <line x1="200" y1="20" x2="200" y2="380"/>
+      <line x1="20" y1="200" x2="380" y2="200"/>
+      <line x1="73" y1="73" x2="327" y2="327"/>
+      <line x1="327" y1="73" x2="73" y2="327"/>
+    </g>
+    <g stroke="#e8650a" stroke-width="0.5">
+      <line x1="200" y1="60" x2="200" y2="20"/>
+      <line x1="200" y1="340" x2="200" y2="380"/>
+      <line x1="60" y1="200" x2="20" y2="200"/>
+      <line x1="340" y1="200" x2="380" y2="200"/>
+    </g>
+    <polygon points="200,30 215,80 200,70 185,80" fill="#0a6b6b" opacity="0.4"/>
+    <polygon points="200,370 215,320 200,330 185,320" fill="#0a6b6b" opacity="0.4"/>
+    <polygon points="30,200 80,185 70,200 80,215" fill="#0a6b6b" opacity="0.4"/>
+    <polygon points="370,200 320,185 330,200 320,215" fill="#0a6b6b" opacity="0.4"/>
+  </svg>
+
+  <div class="hero-left">
+    <div class="hero-trust-pills">
+      <div class="trust-pill green-pill">
+        <div class="dot"></div> Accepting Patients
+      </div>
+      <div class="trust-pill">NABH Accredited</div>
+      <div class="trust-pill saffron-pill">Ayushman Bharat</div>
+      <div class="trust-pill">Cashless Treatment</div>
+    </div>
+
+    <div class="hero-hindi">आपके स्वास्थ्य की देखभाल, हर कदम पर</div>
+
+    <h1 class="hero-title">
+      India's Most <span class="accent">Trusted</span><br>
+      <span class="teal">Family</span> Healthcare<br>
+      Centre
+    </h1>
+
+    <p class="hero-desc">
+      From routine check-ups to complex surgeries — AarogyaPlus delivers world-class treatment with genuine Indian warmth. 28+ specialist doctors, 5 cities, 50,000+ happy patients.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#appointment" class="btn-saffron">
+        📅 Book Appointment
+      </a>
+      <a href="https://wa.me/919999999999" class="btn-whatsapp">
+        💬 WhatsApp Us
+      </a>
+      <a href="tel:18001234567" class="btn-outline">
+        📞 Call Free
+      </a>
+    </div>
+
+    <div class="hero-stats-row">
+      <div class="hstat">
+        <div class="hstat-num" id="c1">50<span>K+</span></div>
+        <div class="hstat-label">Happy Patients</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num" id="c2">28<span>+</span></div>
+        <div class="hstat-label">Specialists</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num" id="c3">5</div>
+        <div class="hstat-label">City Locations</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num" id="c4">15<span>+</span></div>
+        <div class="hstat-label">Years Serving India</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-cards-wrap">
+      <!-- Main doctor card -->
+      <div class="main-hero-card">
+        <div class="doctor-scene">
+          <!-- Doctor SVG illustration -->
+          <svg class="doc-scene-svg" viewBox="0 0 280 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background circle glow -->
+            <circle cx="140" cy="140" r="100" fill="rgba(10,107,107,0.08)"/>
+            <circle cx="140" cy="140" r="70" fill="rgba(10,107,107,0.06)"/>
+            <!-- Body/coat -->
+            <path d="M80 190 Q84 158 98 148 L140 160 L182 148 Q196 158 200 190 L205 295 L75 295 Z" fill="white" opacity="0.95"/>
+            <!-- Blue scrubs/shirt underneath -->
+            <path d="M98 162 L122 185 L140 172 L158 185 L182 162 L180 295 L100 295 Z" fill="#0a6b6b" opacity="0.4"/>
+            <!-- White coat lapels -->
+            <path d="M98 148 L108 195 L140 172 L172 195 L182 148" stroke="rgba(10,107,107,0.25)" stroke-width="1" fill="none"/>
+            <!-- Head -->
+            <ellipse cx="140" cy="105" rx="34" ry="38" fill="#e8c090" opacity="0.9"/>
+            <!-- Hair -->
+            <ellipse cx="140" cy="72" rx="34" ry="18" fill="#2a1a0a" opacity="0.75"/>
+            <!-- Ears -->
+            <ellipse cx="107" cy="108" rx="6" ry="8" fill="#e0b878" opacity="0.8"/>
+            <ellipse cx="173" cy="108" rx="6" ry="8" fill="#e0b878" opacity="0.8"/>
+            <!-- Stethoscope -->
+            <path d="M118 170 Q108 188 110 205 Q113 224 128 226 Q143 228 146 205 Q149 188 139 170" stroke="#444" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <circle cx="136" cy="228" r="7" fill="#555" opacity="0.65"/>
+            <!-- ID badge -->
+            <rect x="126" y="176" width="28" height="18" rx="3" fill="rgba(232,101,10,0.7)"/>
+            <line x1="130" y1="182" x2="150" y2="182" stroke="white" stroke-width="1.5" opacity="0.7"/>
+            <line x1="130" y1="187" x2="145" y2="187" stroke="white" stroke-width="1.5" opacity="0.7"/>
+            <!-- Left arm -->
+            <path d="M80 190 Q65 210 68 235 L84 235 Q88 215 100 200" fill="white" opacity="0.92"/>
+            <!-- Right arm -->
+            <path d="M200 190 Q215 210 212 235 L196 235 Q192 215 180 200" fill="white" opacity="0.92"/>
+            <!-- Left hand / clipboard -->
+            <rect x="55" y="230" width="30" height="38" rx="4" fill="white" opacity="0.9"/>
+            <line x1="60" y1="240" x2="80" y2="240" stroke="#aaa" stroke-width="1.5"/>
+            <line x1="60" y1="246" x2="80" y2="246" stroke="#aaa" stroke-width="1.5"/>
+            <line x1="60" y1="252" x2="72" y2="252" stroke="#aaa" stroke-width="1.5"/>
+            <rect x="63" y="226" width="14" height="8" rx="2" fill="#0a6b6b" opacity="0.5"/>
+            <!-- Right hand -->
+            <ellipse cx="210" cy="238" rx="10" ry="8" fill="#e8c090" opacity="0.85"/>
+            <!-- Legs -->
+            <path d="M100 295 L97 315 L118 315 L140 295 L162 315 L183 315 L180 295 Z" fill="#2a4060" opacity="0.65"/>
+            <!-- Shoes -->
+            <ellipse cx="105" cy="316" rx="14" ry="5" fill="#111" opacity="0.6"/>
+            <ellipse cx="175" cy="316" rx="14" ry="5" fill="#111" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="main-hero-card-footer">
+          <div class="mhcf-name">Dr. Priya Agarwal, MD</div>
+          <div class="mhcf-spec">Senior Consultant — General Medicine & Diabetes Care</div>
+          <div class="mhcf-avail">
+            <div class="avail-dot"></div>
+            <span class="avail-text">Available Today · Next slot: 3:30 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Float cards -->
+      <div class="float-badge fb1">
+        <div class="fb-label">OPD Today</div>
+        <div class="fb-val">142</div>
+        <div class="fb-sub saffron">Patients Seen ✓</div>
+      </div>
+
+      <div class="float-badge fb2">
+        <div class="fb-label">Patient Rating</div>
+        <div class="fb-val">4.9 ★</div>
+        <div class="fb-sub green">Excellent · 3,812 reviews</div>
+      </div>
+
+      <div class="float-badge fb3">
+        <div class="fb-row">
+          <div class="fb-icon">💊</div>
+          <div>
+            <div class="fb-label">Cashless</div>
+            <div style="font-size:0.75rem; font-weight:700; color:#0a6b6b; margin-top:1px;">50+ Insurers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">General Medicine</span>
+    <span class="marquee-item">Cardiology</span>
+    <span class="marquee-item">Orthopaedics</span>
+    <span class="marquee-item">Gynaecology</span>
+    <span class="marquee-item">Paediatrics</span>
+    <span class="marquee-item">Neurology</span>
+    <span class="marquee-item">Diabetology</span>
+    <span class="marquee-item">Dermatology</span>
+    <span class="marquee-item">Ophthalmology</span>
+    <span class="marquee-item">Oncology</span>
+    <span class="marquee-item">Urology</span>
+    <span class="marquee-item">ENT</span>
+    <span class="marquee-item">General Medicine</span>
+    <span class="marquee-item">Cardiology</span>
+    <span class="marquee-item">Orthopaedics</span>
+    <span class="marquee-item">Gynaecology</span>
+    <span class="marquee-item">Paediatrics</span>
+    <span class="marquee-item">Neurology</span>
+    <span class="marquee-item">Diabetology</span>
+    <span class="marquee-item">Dermatology</span>
+    <span class="marquee-item">Ophthalmology</span>
+    <span class="marquee-item">Oncology</span>
+    <span class="marquee-item">Urology</span>
+    <span class="marquee-item">ENT</span>
+  </div>
+</div>
+
+<!-- TRUST LOGOS -->
+<div class="trust-logos reveal">
+  <div class="trust-logo-item">
+    <div class="tli-icon nabh">🏥</div>
+    <div class="tli-text"><strong>NABH Accredited</strong><span>National Quality Board</span></div>
+  </div>
+  <div class="tl-divider"></div>
+  <div class="trust-logo-item">
+    <div class="tli-icon ayushman">🌿</div>
+    <div class="tli-text"><strong>Ayushman Bharat</strong><span>PM-JAY Empanelled</span></div>
+  </div>
+  <div class="tl-divider"></div>
+  <div class="trust-logo-item">
+    <div class="tli-icon cashless">💳</div>
+    <div class="tli-text"><strong>Cashless Treatment</strong><span>50+ Insurance Partners</span></div>
+  </div>
+  <div class="tl-divider"></div>
+  <div class="trust-logo-item">
+    <div class="tli-icon iso">📋</div>
+    <div class="tli-text"><strong>ISO 9001:2015</strong><span>Quality Certified</span></div>
+  </div>
+  <div class="tl-divider"></div>
+  <div class="trust-logo-item">
+    <div class="tli-icon jci">⭐</div>
+    <div class="tli-text"><strong>5-Star Rated</strong><span>Google · Practo · Justdial</span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="sec-eyebrow">What We Treat</div>
+      <h2 class="sec-title">Specialised <span class="teal">Medical</span><br>Departments</h2>
+    </div>
+    <div>
+      <p class="sec-sub">Expert care across 20+ specialties — from common illnesses to complex conditions — all available in Hindi, Marathi, Tamil & more.</p>
+    </div>
+  </div>
+  <div class="services-grid reveal">
+    <div class="svc-card">
+      <div class="svc-num">01</div>
+      <div class="svc-icon-wrap">❤️</div>
+      <div class="svc-title">Cardiology</div>
+      <div class="svc-hindi">हृदय रोग विभाग</div>
+      <p class="svc-desc">Advanced heart care — ECG, Echo, angioplasty, bypass surgery & heart failure management by DM-qualified cardiologists.</p>
+      <a href="#appointment" class="svc-link">Book Consultation →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">02</div>
+      <div class="svc-icon-wrap">🦴</div>
+      <div class="svc-title">Orthopaedics</div>
+      <div class="svc-hindi">हड्डी एवं जोड़ विभाग</div>
+      <p class="svc-desc">Joint replacement, knee & hip surgery, sports injuries, fracture management & arthritis treatment with minimal hospital stay.</p>
+      <a href="#appointment" class="svc-link">Book Consultation →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">03</div>
+      <div class="svc-icon-wrap">🩺</div>
+      <div class="svc-title">Diabetology</div>
+      <div class="svc-hindi">मधुमेह विभाग</div>
+      <p class="svc-desc">Comprehensive diabetes management — Type 1 & 2, insulin therapy, HbA1c monitoring, foot care & diet counselling.</p>
+      <a href="#appointment" class="svc-link">Book Consultation →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">04</div>
+      <div class="svc-icon-wrap">🧠</div>
+      <div class="svc-title">Neurology</div>
+      <div class="svc-hindi">तंत्रिका रोग विभाग</div>
+      <p class="svc-desc">Stroke care, epilepsy treatment, migraine, Parkinson's & dementia management by DM Neurology specialists.</p>
+      <a href="#appointment" class="svc-link">Book Consultation →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">05</div>
+      <div class="svc-icon-wrap">👶</div>
+      <div class="svc-title">Paediatrics</div>
+      <div class="svc-hindi">बाल रोग विभाग</div>
+      <p class="svc-desc">Child healthcare from newborns to teens — vaccinations, growth monitoring, NICU & child-friendly consultation rooms.</p>
+      <a href="#appointment" class="svc-link">Book Consultation →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">06</div>
+      <div class="svc-icon-wrap">🌸</div>
+      <div class="svc-title">Gynaecology</div>
+      <div class="svc-hindi">स्त्री रोग विभाग</div>
+      <p class="svc-desc">Women's health — antenatal care, safe delivery, PCOS, endometriosis, laparoscopic surgery & menopause management.</p>
+      <a href="#appointment" class="svc-link">Book Consultation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="about">
+  <div class="why-inner">
+    <div class="reveal">
+      <div class="sec-eyebrow" style="color:#f7892b;">Why AarogyaPlus</div>
+      <h2 class="sec-title light" style="margin-bottom:14px;">हम सबसे <span class="saffron">अलग</span> क्यों हैं?<br><span style="font-size:0.7em; color:rgba(255,255,255,0.6); font-family:'Nunito',sans-serif; font-weight:300;">Why are we different?</span></h2>
+      <p class="sec-sub light" style="margin-bottom:40px;">
+        We're not just a hospital — we're your family doctor, specialist, and wellness partner, all in one place. Trusted by 50,000+ Indian families across 5 cities.
+      </p>
+      <div class="why-features">
+        <div class="why-feat">
+          <div class="why-feat-icon">🌐</div>
+          <div class="why-feat-title">Hindi + 8 Languages</div>
+          <div class="why-feat-desc">Doctors who explain in your language — Hindi, Marathi, Tamil, Telugu, Bengali & more.</div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-icon">📱</div>
+          <div class="why-feat-title">WhatsApp Booking</div>
+          <div class="why-feat-desc">Book, reschedule, get reports & consult — all on WhatsApp. No app needed.</div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-icon">💳</div>
+          <div class="why-feat-title">UPI & EMI Available</div>
+          <div class="why-feat-desc">Pay via UPI, card, net banking or easy 0% EMI for procedures above ₹10,000.</div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-icon">🚑</div>
+          <div class="why-feat-title">24/7 Emergency</div>
+          <div class="why-feat-desc">Round-the-clock emergency care with ambulance facility and trauma team on standby.</div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-icon">🏠</div>
+          <div class="why-feat-title">Home Sample Collection</div>
+          <div class="why-feat-desc">Blood tests, ECG & basic diagnostics from the comfort of your home, same-day reports.</div>
+        </div>
+        <div class="why-feat">
+          <div class="why-feat-icon">💊</div>
+          <div class="why-feat-title">Ayushman Bharat</div>
+          <div class="why-feat-desc">PM-JAY empanelled — free/cashless treatment for eligible families. No paperwork hassle.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual-col reveal">
+      <div class="why-big-stat">
+        <div class="wbs-num">50,000+</div>
+        <div class="wbs-label">Patients Successfully Treated</div>
+        <div class="wbs-sub">Across Delhi, Mumbai, Pune, Hyderabad & Bengaluru</div>
+      </div>
+      <div class="why-mini-cards">
+        <div class="wmc">
+          <div class="wmc-num">98<span>%</span></div>
+          <div class="wmc-label">Patient Satisfaction</div>
+        </div>
+        <div class="wmc">
+          <div class="wmc-num">28<span>+</span></div>
+          <div class="wmc-label">Senior Doctors</div>
+        </div>
+        <div class="wmc">
+          <div class="wmc-num">15<span>+</span></div>
+          <div class="wmc-label">Years of Service</div>
+        </div>
+        <div class="wmc">
+          <div class="wmc-num">24<span>/7</span></div>
+          <div class="wmc-label">Emergency Care</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="doctors-section" id="doctors">
+  <div class="doctors-header reveal">
+    <div class="sec-eyebrow">Our Team</div>
+    <h2 class="sec-title">Meet Our <span class="teal">Expert</span> Doctors</h2>
+    <p class="sec-sub" style="margin: 0 auto;">All our doctors are DM/DNB/MD qualified with 10–30 years of experience from AIIMS, PGI, and top Indian medical institutes.</p>
+  </div>
+  <div class="doctors-grid reveal">
+    <div class="doc-card">
+      <div class="doc-photo doc-bg-teal">
+        <div class="doc-specialty-badge">Cardiologist</div>
+        <svg class="doc-avatar-svg" viewBox="0 0 120 160" fill="none">
+          <ellipse cx="60" cy="50" rx="22" ry="24" fill="#c8a880" opacity="0.9"/>
+          <ellipse cx="60" cy="30" rx="22" ry="12" fill="#1a0a05" opacity="0.7"/>
+          <path d="M30 100 Q34 76 44 70 L60 78 L76 70 Q86 76 90 100 L92 145 L28 145 Z" fill="white" opacity="0.9"/>
+          <path d="M44 84 L54 104 L60 92 L66 104 L76 84" stroke="rgba(10,107,107,0.3)" stroke-width="0.8" fill="none"/>
+          <path d="M30 100 L22 115 Q20 128 22 138 L32 138 Q34 126 40 116" fill="white" opacity="0.85"/>
+          <path d="M90 100 L98 115 Q100 128 98 138 L88 138 Q86 126 80 116" fill="white" opacity="0.85"/>
+          <path d="M42 145 L40 158 L52 158 L60 146 L68 158 L80 158 L78 145 Z" fill="#2a5060" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="doc-body">
+        <div class="doc-name">Dr. Rajesh Sharma</div>
+        <div class="doc-spec-text">DM Cardiology · AIIMS Delhi</div>
+        <div class="doc-meta">
+          <div class="doc-rating"><span class="doc-stars">★★★★★</span><span class="doc-rating-num">4.9</span></div>
+          <span class="doc-exp">22 yrs exp.</span>
+        </div>
+        <a href="#appointment" class="doc-btn">Book ₹500 Consultation</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-photo doc-bg-saffron">
+        <div class="doc-specialty-badge">Gynaecologist</div>
+        <svg class="doc-avatar-svg" viewBox="0 0 120 160" fill="none">
+          <ellipse cx="60" cy="50" rx="20" ry="23" fill="#e0b090" opacity="0.9"/>
+          <path d="M40 35 Q60 18 80 35 Q85 42 80 48 Q60 38 40 48 Q35 42 40 35 Z" fill="#4a1a08" opacity="0.65"/>
+          <path d="M30 100 Q34 76 44 70 L60 78 L76 70 Q86 76 90 100 L92 145 L28 145 Z" fill="white" opacity="0.9"/>
+          <path d="M44 84 L52 102 L60 90 L68 102 L76 84" stroke="rgba(232,101,10,0.3)" stroke-width="0.8" fill="none"/>
+          <path d="M30 100 L22 115 Q20 128 22 138 L32 138 Q34 126 40 116" fill="white" opacity="0.85"/>
+          <path d="M90 100 L98 115 Q100 128 98 138 L88 138 Q86 126 80 116" fill="white" opacity="0.85"/>
+          <path d="M42 145 L40 158 L52 158 L60 146 L68 158 L80 158 L78 145 Z" fill="#5a3a1a" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="doc-body">
+        <div class="doc-name">Dr. Sunita Verma</div>
+        <div class="doc-spec-text">MS Gynaecology · PGI Chandigarh</div>
+        <div class="doc-meta">
+          <div class="doc-rating"><span class="doc-stars">★★★★★</span><span class="doc-rating-num">4.8</span></div>
+          <span class="doc-exp">18 yrs exp.</span>
+        </div>
+        <a href="#appointment" class="doc-btn">Book ₹500 Consultation</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-photo doc-bg-pink">
+        <div class="doc-specialty-badge">Neurologist</div>
+        <svg class="doc-avatar-svg" viewBox="0 0 120 160" fill="none">
+          <ellipse cx="60" cy="50" rx="21" ry="24" fill="#d4a888" opacity="0.9"/>
+          <ellipse cx="60" cy="30" rx="20" ry="11" fill="#0a0a0a" opacity="0.7"/>
+          <path d="M30 100 Q34 76 44 70 L60 78 L76 70 Q86 76 90 100 L92 145 L28 145 Z" fill="white" opacity="0.9"/>
+          <path d="M44 84 L52 100 L60 90 L68 100 L76 84" stroke="rgba(150,80,160,0.3)" stroke-width="0.8" fill="none"/>
+          <path d="M30 100 L22 115 Q20 128 22 138 L32 138 Q34 126 40 116" fill="white" opacity="0.85"/>
+          <path d="M90 100 L98 115 Q100 128 98 138 L88 138 Q86 126 80 116" fill="white" opacity="0.85"/>
+          <path d="M42 145 L40 158 L52 158 L60 146 L68 158 L80 158 L78 145 Z" fill="#3a2a5a" opacity="0.65"/>
+        </svg>
+      </div>
+      <div class="doc-body">
+        <div class="doc-name">Dr. Amit Gupta</div>
+        <div class="doc-spec-text">DM Neurology · NIMHANS Bengaluru</div>
+        <div class="doc-meta">
+          <div class="doc-rating"><span class="doc-stars">★★★★★</span><span class="doc-rating-num">4.9</span></div>
+          <span class="doc-exp">16 yrs exp.</span>
+        </div>
+        <a href="#appointment" class="doc-btn">Book ₹600 Consultation</a>
+      </div>
+    </div>
+
+    <div class="doc-card">
+      <div class="doc-photo doc-bg-indigo">
+        <div class="doc-specialty-badge">Paediatrician</div>
+        <svg class="doc-avatar-svg" viewBox="0 0 120 160" fill="none">
+          <ellipse cx="60" cy="50" rx="21" ry="24" fill="#c8a098" opacity="0.9"/>
+          <path d="M40 34 Q60 20 80 34 Q78 46 60 42 Q42 46 40 34 Z" fill="#3a1a10" opacity="0.7"/>
+          <path d="M30 100 Q34 76 44 70 L60 78 L76 70 Q86 76 90 100 L92 145 L28 145 Z" fill="white" opacity="0.9"/>
+          <path d="M44 84 L52 102 L60 92 L68 102 L76 84" stroke="rgba(80,80,200,0.3)" stroke-width="0.8" fill="none"/>
+          <path d="M30 100 L22 115 Q20 128 22 138 L32 138 Q34 126 40 116" fill="white" opacity="0.85"/>
+          <path d="M90 100 L98 115 Q100 128 98 138 L88 138 Q86 126 80 116" fill="white" opacity="0.85"/>
+          <path d="M42 145 L40 158 L52 158 L60 146 L68 158 L80 158 L78 145 Z" fill="#2a3a6a" opacity="0.65"/>
+        </svg>
+      </div>
+      <div class="doc-body">
+        <div class="doc-name">Dr. Meena Pillai</div>
+        <div class="doc-spec-text">MD Paediatrics · KEM Mumbai</div>
+        <div class="doc-meta">
+          <div class="doc-rating"><span class="doc-stars">★★★★★</span><span class="doc-rating-num">4.8</span></div>
+          <span class="doc-exp">14 yrs exp.</span>
+        </div>
+        <a href="#appointment" class="doc-btn">Book ₹400 Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH PACKAGES -->
+<section class="packages-section" id="packages">
+  <div class="pkg-header reveal">
+    <div class="sec-eyebrow" style="color:#f7892b; justify-content:center;">Health Packages</div>
+    <h2 class="sec-title light">Affordable <span class="saffron">Health</span> Checkup Packages</h2>
+    <p class="sec-sub light" style="margin: 12px auto 0; text-align:center;">स्वस्थ रहें, पैसे बचाएं — Preventive care packages designed for every Indian family</p>
+  </div>
+  <div class="pkg-grid reveal">
+    <div class="pkg-card">
+      <div class="pkg-icon">🌱</div>
+      <div class="pkg-name">Basic Care</div>
+      <div class="pkg-price">
+        <span class="pkg-price-main">₹999</span>
+        <span class="pkg-price-orig">₹2,500</span>
+        <span class="pkg-price-label">60% off · includes GST</span>
+      </div>
+      <ul class="pkg-items">
+        <li>Complete Blood Count (CBC)</li>
+        <li>Blood Sugar (Fasting)</li>
+        <li>Urine Routine</li>
+        <li>Blood Pressure Check</li>
+        <li>Doctor Consultation</li>
+      </ul>
+      <a href="#appointment" class="pkg-btn">Book Now</a>
+    </div>
+
+    <div class="pkg-card popular">
+      <div class="popular-badge">⭐ Most Popular</div>
+      <div class="pkg-icon">💪</div>
+      <div class="pkg-name">Fit India</div>
+      <div class="pkg-price">
+        <span class="pkg-price-main">₹1,999</span>
+        <span class="pkg-price-orig">₹5,500</span>
+        <span class="pkg-price-label">64% off · includes GST</span>
+      </div>
+      <ul class="pkg-items">
+        <li>Full Body Blood Panel (72 tests)</li>
+        <li>Lipid Profile + HbA1c</li>
+        <li>Thyroid (TSH, T3, T4)</li>
+        <li>Chest X-Ray + ECG</li>
+        <li>Vitamin D & B12</li>
+        <li>Senior Doctor Consultation</li>
+      </ul>
+      <a href="#appointment" class="pkg-btn">Book Now</a>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-icon">👑</div>
+      <div class="pkg-name">Aarogya Premium</div>
+      <div class="pkg-price">
+        <span class="pkg-price-main">₹3,499</span>
+        <span class="pkg-price-orig">₹9,000</span>
+        <span class="pkg-price-label">61% off · includes GST</span>
+      </div>
+      <ul class="pkg-items">
+        <li>150+ Test Full Body Panel</li>
+        <li>2D Echo + Stress Test</li>
+        <li>Abdomen Ultrasound</li>
+        <li>Lung Function Test (PFT)</li>
+        <li>Cancer Markers (PSA/CA-125)</li>
+        <li>Dietician + Specialist consult</li>
+      </ul>
+      <a href="#appointment" class="pkg-btn">Book Now</a>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-icon">👨‍👩‍👧‍👦</div>
+      <div class="pkg-name">Family Pack</div>
+      <div class="pkg-price">
+        <span class="pkg-price-main">₹5,999</span>
+        <span class="pkg-price-orig">₹14,000</span>
+        <span class="pkg-price-label">For 4 family members</span>
+      </div>
+      <ul class="pkg-items">
+        <li>Fit India package × 4 members</li>
+        <li>Free home sample collection</li>
+        <li>WhatsApp report delivery</li>
+        <li>12-month health card</li>
+        <li>Priority OPD booking</li>
+        <li>Annual follow-up consultation</li>
+      </ul>
+      <a href="#appointment" class="pkg-btn">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testimonials">
+  <div class="testi-header reveal">
+    <div>
+      <div class="sec-eyebrow">Patient Stories</div>
+      <h2 class="sec-title">What Our <span class="teal">Patients</span> Say</h2>
+    </div>
+    <a href="https://wa.me/919999999999" class="btn-whatsapp" style="font-size:0.83rem; padding: 12px 22px;">💬 Share Your Story</a>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="testi-verified">✓ Verified Patient</div>
+      <div class="testi-top">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+      </div>
+      <p class="testi-text">
+        "Dr. Rajesh Sharma ne meri heart ki problem ko pehli visit mein hi diagnose kar liya. Bahut professional aur caring doctors hain. Cashless treatment bilkul smooth raha — highly recommended!"
+      </p>
+      <div class="testi-author">
+        <div class="testi-av av-teal">RK</div>
+        <div>
+          <div class="testi-av-name">Ramesh Kumar</div>
+          <div class="testi-av-city">📍 Delhi · Cardiac Patient</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-verified">✓ Verified Patient</div>
+      <div class="testi-top">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+      </div>
+      <p class="testi-text">
+        "Meri delivery Dr. Sunita ke haath mein thi — poori pregnancy mein itni care mili ki anxious hi nahi hui. Hospital clean, staff polite, WhatsApp par reports bhi milti hain. Shukriya AarogyaPlus!"
+      </p>
+      <div class="testi-author">
+        <div class="testi-av av-saffron">PA</div>
+        <div>
+          <div class="testi-av-name">Priti Agarwal</div>
+          <div class="testi-av-city">📍 Pune · Maternity Patient</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-verified">✓ Verified Patient</div>
+      <div class="testi-top">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+      </div>
+      <p class="testi-text">
+        "Ayushman card se free mein knee replacement surgery hui — cost worry bilkul nahi thi. Doctor ne Hindi mein explain kiya, physiotherapy bhi yahi mili. Ab paidal chal sakta hoon, bahut khushi hai."
+      </p>
+      <div class="testi-author">
+        <div class="testi-av av-indigo">SM</div>
+        <div>
+          <div class="testi-av-name">Suresh Mishra</div>
+          <div class="testi-av-city">📍 Lucknow · Orthopaedic Patient</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section class="appt-section" id="appointment">
+  <div class="appt-left reveal">
+    <div class="sec-eyebrow">Get In Touch</div>
+    <h2 class="sec-title">Book Your <span class="saffron">Appointment</span> Today</h2>
+    <p class="sec-sub">Consultation starts at just ₹300. No waiting, no hassle — book online or WhatsApp us right now.</p>
+
+    <div class="contact-cards" style="margin-top: 32px;">
+      <a href="tel:18001234567" class="contact-card">
+        <div class="cc-icon teal">📞</div>
+        <div>
+          <div class="cc-label">Toll Free Number</div>
+          <div class="cc-val">1800-123-4567 (24/7)</div>
+        </div>
+      </a>
+      <a href="https://wa.me/919999999999" class="contact-card">
+        <div class="cc-icon green">💬</div>
+        <div>
+          <div class="cc-label">WhatsApp</div>
+          <div class="cc-val">+91 99999 99999</div>
+        </div>
+      </a>
+      <a href="mailto:care@aarogyaplus.in" class="contact-card">
+        <div class="cc-icon saffron">📧</div>
+        <div>
+          <div class="cc-label">Email</div>
+          <div class="cc-val">care@aarogyaplus.in</div>
+        </div>
+      </a>
+      <div class="contact-card">
+        <div class="cc-icon red">🕐</div>
+        <div>
+          <div class="cc-label">OPD Hours</div>
+          <div class="cc-val">Mon–Sat 8am–9pm · Sun 9am–5pm</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="appt-form-wrap reveal">
+    <div class="form-head">
+      <h3>अपॉइंटमेंट बुक करें</h3>
+      <p>Fill the form — we'll confirm within 30 minutes via call/WhatsApp</p>
+    </div>
+    <div class="form-grid-2">
+      <div class="fgroup">
+        <label>First Name / पहला नाम</label>
+        <input type="text" placeholder="e.g. Rahul">
+      </div>
+      <div class="fgroup">
+        <label>Last Name / उपनाम</label>
+        <input type="text" placeholder="e.g. Sharma">
+      </div>
+      <div class="fgroup">
+        <label>Mobile Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX">
+      </div>
+      <div class="fgroup">
+        <label>City / शहर</label>
+        <select>
+          <option value="">Select Your City</option>
+          <option>Delhi / NCR</option>
+          <option>Mumbai</option>
+          <option>Pune</option>
+          <option>Hyderabad</option>
+          <option>Bengaluru</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label>Department / विभाग</label>
+        <select>
+          <option value="">Select Specialty</option>
+          <option>General Medicine</option>
+          <option>Cardiology</option>
+          <option>Orthopaedics</option>
+          <option>Diabetology</option>
+          <option>Gynaecology</option>
+          <option>Neurology</option>
+          <option>Paediatrics</option>
+          <option>Dermatology</option>
+          <option>Health Package</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label>Preferred Date</label>
+        <input type="date">
+      </div>
+      <div class="fgroup fg-full">
+        <label>Your Concern / समस्या बताएं (Optional)</label>
+        <textarea placeholder="Briefly describe your symptoms or reason for visit... आप हिंदी में भी लिख सकते हैं"></textarea>
+      </div>
+    </div>
+    <div class="form-footer">
+      <button class="form-submit-btn" onclick="handleFormSubmit(this)">
+        📅 Confirm Appointment
+      </button>
+      <button class="form-whatsapp-btn" onclick="window.open('https://wa.me/919999999999','_blank')">
+        💬 Book via WhatsApp Instead
+      </button>
+      <p class="form-note">🔒 Your information is 100% secure and private. We do not share your data.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locations-section" id="locations">
+  <div class="loc-header reveal">
+    <div class="sec-eyebrow">Our Branches</div>
+    <h2 class="sec-title">We're in <span class="teal">Your City</span></h2>
+    <p class="sec-sub" style="margin: 0 auto; text-align:center;">5 fully-equipped centres across India's major cities</p>
+  </div>
+  <div class="loc-grid reveal">
+    <div class="loc-card">
+      <div class="loc-icon">🏙️</div>
+      <div class="loc-name">Delhi / NCR</div>
+      <div class="loc-detail">Karol Bagh & Dwarka<br>📞 011-XXXX-XXXX</div>
+    </div>
+    <div class="loc-card">
+      <div class="loc-icon">🌊</div>
+      <div class="loc-name">Mumbai</div>
+      <div class="loc-detail">Andheri West<br>📞 022-XXXX-XXXX</div>
+    </div>
+    <div class="loc-card">
+      <div class="loc-icon">🏯</div>
+      <div class="loc-name">Pune</div>
+      <div class="loc-detail">Kothrud<br>📞 020-XXXX-XXXX</div>
+    </div>
+    <div class="loc-card">
+      <div class="loc-icon">💻</div>
+      <div class="loc-name">Bengaluru</div>
+      <div class="loc-detail">Koramangala<br>📞 080-XXXX-XXXX</div>
+    </div>
+    <div class="loc-card">
+      <div class="loc-icon">🌺</div>
+      <div class="loc-name">Hyderabad</div>
+      <div class="loc-detail">Banjara Hills<br>📞 040-XXXX-XXXX</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-mark"><span class="logo-cross">✚</span></div>
+        <div class="logo-words">
+          <span class="name" style="font-size:1.1rem;">Aarogya<span>Plus</span></span>
+          <span class="tagline" style="color:rgba(255,255,255,0.4);">आपका स्वास्थ्य, हमारी प्राथमिकता</span>
+        </div>
+      </a>
+      <p>Serving 50,000+ Indian families since 2010. NABH accredited. Ayushman Bharat empanelled. Your health is our highest purpose.</p>
+      <div class="social-row">
+        <a href="#" class="social-btn" title="Facebook">f</a>
+        <a href="#" class="social-btn" title="Instagram">ig</a>
+        <a href="#" class="social-btn" title="YouTube">yt</a>
+        <a href="https://wa.me/919999999999" class="social-btn" title="WhatsApp">wa</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#doctors">Find a Doctor</a></li>
+        <li><a href="#packages">Health Packages</a></li>
+        <li><a href="#testimonials">Patient Reviews</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+        <li><a href="#">Online Reports</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Specialties</h4>
+      <ul>
+        <li><a href="#">Cardiology</a></li>
+        <li><a href="#">Diabetology</a></li>
+        <li><a href="#">Orthopaedics</a></li>
+        <li><a href="#">Gynaecology</a></li>
+        <li><a href="#">Neurology</a></li>
+        <li><a href="#">Paediatrics</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>OPD Hours</h4>
+      <div class="footer-hours-list">
+        <div class="fhr"><span class="fhr-day">Mon – Fri</span><span class="fhr-time">8am – 9pm</span></div>
+        <div class="fhr"><span class="fhr-day">Saturday</span><span class="fhr-time">8am – 8pm</span></div>
+        <div class="fhr"><span class="fhr-day">Sunday</span><span class="fhr-time">9am – 5pm</span></div>
+        <div class="fhr emergency"><span class="fhr-day">Emergency</span><span class="fhr-time">24 / 7 🚑</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <span>AarogyaPlus Healthcare Pvt. Ltd.</span> All rights reserved.</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919999999999" class="wa-float" target="_blank">
+  💬
+  <span class="wa-tooltip">Chat on WhatsApp</span>
+</a>
+
+<script>
+// Mobile nav
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  const nav = document.getElementById('mobileNav');
+  const ham = document.getElementById('hamburger');
+  if (nav.classList.contains('open') && !nav.contains(e.target) && !ham.contains(e.target)) {
+    nav.classList.remove('open');
+  }
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      ro.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.07 });
+reveals.forEach(el => ro.observe(el));
+
+// Counter animation
+function animCounter(el, target, suffix, prefix = '') {
+  let start = null;
+  const dur = 2000;
+  const step = (ts) => {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const val = Math.floor(ease * target);
+    el.innerHTML = prefix + (val >= 1000 ? (val/1000).toFixed(0) + 'K' : val) + '<span>' + suffix + '</span>';
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    document.querySelector('#c1').innerHTML = '50<span>K+</span>';
+    animCounter(document.querySelector('#c2'), 28, '+');
+    animCounter(document.querySelector('#c3'), 5, '');
+    animCounter(document.querySelector('#c4'), 15, '+');
+    statsObserver.disconnect();
+  }
+}, { threshold: 0.5 });
+const statsEl = document.querySelector('.hero-stats-row');
+if (statsEl) statsObserver.observe(statsEl);
+
+// Form submit
+function handleFormSubmit(btn) {
+  btn.textContent = '✅ Appointment Confirmed! We\'ll call you shortly.';
+  btn.style.background = 'linear-gradient(135deg, #1a7a4a, #25a060)';
+  setTimeout(() => {
+    btn.textContent = '📅 Confirm Appointment';
+    btn.style.background = '';
+  }, 4000);
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const t = document.querySelector(this.getAttribute('href'));
+    if (t) { e.preventDefault(); window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 72, behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
